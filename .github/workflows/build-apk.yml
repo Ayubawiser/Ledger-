@@ -1,22 +1,34 @@
+
 name: Build Android APK
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
-      - uses: actions/setup-java@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
@@ -25,11 +37,20 @@ jobs:
         env:
           ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
         run: |
-          test -n "$ANDROID_DEBUG_KEYSTORE_BASE64" || (echo "Missing ANDROID_DEBUG_KEYSTORE_BASE64 secret" && exit 1)
+          test -n "$ANDROID_DEBUG_KEYSTORE_BASE64" || {
+            echo "Missing ANDROID_DEBUG_KEYSTORE_BASE64 secret"
+            exit 1
+          }
+
           printf '%s' "$ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > debug.keystore
+
           mkdir -p "$HOME/.android"
           cp debug.keystore "$HOME/.android/debug.keystore"
-          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | grep SHA256
+
+          keytool -list -v \
+            -keystore "$HOME/.android/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey | grep SHA256
 
       - name: Install and build web code
         env:

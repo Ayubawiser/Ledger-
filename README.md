@@ -37,3 +37,4 @@ Firebase web API keys are client configuration identifiers, not server credentia
 
 ## Build
 GitHub Actions builds a debug APK on pushes to `main`/`master` or manually via Actions > Build Android APK.
+Firebase rebuild

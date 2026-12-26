@@ -1,0 +1,6 @@
+.env.local
+.env
+.env.*
+
+# Private Android signing key (restore from GitHub Actions secret)
+debug.keystore

@@ -9,10 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -85,3 +82,4 @@ jobs:
         with:
           name: retail-ledger-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          

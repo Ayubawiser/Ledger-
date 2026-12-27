@@ -17,5 +17,3 @@ Not implemented:
 - Live Firebase project/device verification (requires the user's Firebase project configuration).
 
 Do not describe this stage as full multi-user cloud sync. Local ledger storage remains the source of truth.
-
-- Existing Android signing key is restored from a GitHub Actions secret; it is not tracked in the repository.

@@ -91,7 +91,7 @@ export default function App() {
         setAuthState({ checking: false, ...status });
         if (status.configured) {
           const stop = await onCloudAuthStateChange((session) => {
-            if (alive) setAuthState({ checking: false, configured: true, connected: Boolean(session), user: session || null });
+            if (alive) setAuthState({ checking: false, configured: true, connected: Boolean(session), user: session?.user || null });
           });
           if (alive) unsubscribe = stop;
           else stop();

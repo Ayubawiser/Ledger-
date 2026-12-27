@@ -97,6 +97,7 @@ test("tiered pack pricing remains intact", () => {
   assert.equal(result.parts[0].unitId, "dozen");
 });
 
+
 test("cash account summary includes opening balance and signed movements", () => {
   const rows = [
     { method: "Cash", kind: "sale", direction: "in", amount: 999, date: "2025-12-31" },
@@ -117,9 +118,11 @@ test("statement rows produce stable running balances in chronological order", ()
   assert.equal(rows[1].runningBalance, 25);
 });
 
+
 test("payment allocation returns exact sale allocations and leftover deposit", () => {
   const sales = [{ id: "s1", cid: "c", date: "2026-01-01", time: "09:00", paid: 0, items: [{ qty: 1, pcs: 1, price: 30, cost: 2 }] }];
   const result = allocatePayment(sales, "c", 40);
   assert.deepEqual(result.allocations, [{ saleId: "s1", amount: 30 }]);
   assert.equal(result.leftover, 10);
 });
+
